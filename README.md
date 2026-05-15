@@ -23,34 +23,6 @@ Tienda web de dulces artesanales para familias, regalos y eventos. Proyecto con 
 
 ## Desarrollo
 
-### Windows (PowerShell bloquea `npm`)
-
-Si ves *"la ejecución de scripts está deshabilitada"*, usa una de estas opciones:
-
-**Opción A — Scripts incluidos (recomendado):**
-
-```text
-install.bat
-dev.bat
-```
-
-**Opción B — CMD o `npm.cmd` en PowerShell:**
-
-```powershell
-npm.cmd install
-npm.cmd run dev
-```
-
-**Opción C — Permitir scripts solo para tu usuario (una vez):**
-
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-```
-
-Luego ya funcionará `npm run dev` con normalidad.
-
-### Linux / macOS
-
 ```bash
 npm install
 npm run dev
