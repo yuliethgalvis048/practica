@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Candy</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff5f7;
+            color: #3b1f2b;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, .8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, .05);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ff4d8d;
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #5b4450;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #ff4d8d;
+        }
+
+        .btn {
+            background: #ff4d8d;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background: #ff2f78;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 120px 8%;
+            gap: 50px;
+            background:
+                linear-gradient(rgba(255, 255, 255, .3), rgba(255, 255, 255, .3)),
+                url('https://images.unsplash.com/photo-1519864600265-abb23847ef2c?q=80&w=1400&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content h1 {
+            font-size: 5rem;
+            line-height: 1.1;
+        }
+
+        .hero-content span {
+            color: #ff4d8d;
+        }
+
+        .hero-content p {
+            margin-top: 25px;
+            color: #5b4450;
+            line-height: 1.9;
+            font-size: 1.1rem;
+        }
+
+        .hero-buttons {
+            margin-top: 35px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #ff4d8d;
+        }
+
+        /* SECTION */
+
+        .section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 {
+            font-size: 3.5rem;
+        }
+
+        .section-title p {
+            margin-top: 15px;
+            color: #7b5d69;
+        }
+
+        /* PRODUCTS */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+            transition: .4s;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        .card-content h3 {
+            font-size: 1.8rem;
+        }
+
+        .card-content p {
+            color: #7b5d69;
+            margin-top: 15px;
+            line-height: 1.8;
+        }
+
+        .price {
+            margin-top: 20px;
+            color: #ff4d8d;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        /* FEATURES */
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .feature {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .feature h3 {
+            font-size: 1.5rem;
+        }
+
+        .feature p {
+            margin-top: 15px;
+            color: #7b5d69;
+        }
+
+        /* GALLERY */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 25px;
+            transition: .4s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* STATS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .stat {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+        }
+
+        .stat h3 {
+            font-size: 3.2rem;
+            color: #ff4d8d;
+        }
+
+        .stat p {
+            margin-top: 10px;
+            color: #7b5d69;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            background: white;
+            padding: 60px;
+            border-radius: 35px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid #ffd6e5;
+            border-radius: 16px;
+            margin-top: 20px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: none;
+            height: 180px;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #ff4d8d;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #ff4d8d;
+            color: white;
+            padding: 70px 8% 30px;
+            margin-top: 100px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 20px;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            color: #ffe5ef;
+            text-decoration: none;
+            display: block;
+            margin-top: 10px;
+        }
+
+        .footer-bottom {
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, .2);
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        /* MODAL */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+        }
+
+        .modal-content h2 {
+            color: #ff4d8d;
+        }
+
+        .close {
+            margin-top: 25px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px) {
+
+            nav {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 3.2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact {
+                padding: 30px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            Sweet Candy 🍭
+        </div>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#dulces">Dulces</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#galeria">Galería</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+
+        <button class="btn">
+            Comprar
+        </button>
+
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero" id="inicio">
+
+        <div class="hero-content">
+
+            <h1>
+                El mundo más
+                <span>dulce</span>
+            </h1>
+
+            <p>
+                Descubre chocolates, gomitas, cupcakes y dulces increíbles
+                preparados especialmente para alegrar tus días.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="btn">
+                    Ver Dulces
+                </button>
+
+                <button class="btn btn-outline">
+                    Más Información
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PRODUCTS -->
+
+    <section class="section" id="dulces">
+
+        <div class="section-title">
+
+            <h2>
+                Dulces Populares
+            </h2>
+
+            <p>
+                Nuestros productos favoritos
+            </p>
+
+        </div>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1481391032119-d89fee407e44?q=80&w=1400&auto=format&fit=crop">
+
+                <div class="card-content">
+
+                    <h3>Cupcakes</h3>
+
+                    <p>
+                        Cupcakes decorados con sabores únicos y deliciosos.
+                    </p>
+
+                    <div class="price">
+                        $15
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1511381939415-e44015466834?q=80&w=1400&auto=format&fit=crop">
+
+                <div class="card-content">
+
+                    <h3>Donuts</h3>
+
+                    <p>
+                        Donuts rellenas y cubiertas con chocolate premium.
+                    </p>
+
+                    <div class="price">
+                        $12
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1400&auto=format&fit=crop">
+
+                <div class="card-content">
+
+                    <h3>Macarons</h3>
+
+                    <p>
+                        Dulces franceses suaves y llenos de sabor.
+                    </p>
+
+                    <div class="price">
+                        $20
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="section" id="servicios">
+
+        <div class="section-title">
+
+            <h2>
+                ¿Por qué elegirnos?
+            </h2>
+
+            <p>
+                La mejor experiencia dulce
+            </p>
+
+        </div>
+
+        <div class="features">
+
+            <div class="feature">
+
+                <div class="feature-icon">🍫</div>
+
+                <h3>Chocolate Premium</h3>
+
+                <p>
+                    Ingredientes de máxima calidad.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <div class="feature-icon">🎂</div>
+
+                <h3>Diseños Creativos</h3>
+
+                <p>
+                    Dulces personalizados para eventos.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <div class="feature-icon">🚚</div>
+
+                <h3>Entrega Rápida</h3>
+
+                <p>
+                    Envíos seguros y rápidos.
+                </p>
+
+            </div>
+
+            <div class="feature">
+
+                <div class="feature-icon">💖</div>
+
+                <h3>Hecho con Amor</h3>
+
+                <p>
+                    Cada dulce es preparado cuidadosamente.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- GALLERY -->
+
+    <section class="section" id="galeria">
+
+        <div class="section-title">
+
+            <h2>
+                Galería Dulce
+            </h2>
+
+            <p>
+                Mira nuestras creaciones
+            </p>
+
+        </div>
+
+        <div class="gallery">
+
+            <img src="https://images.unsplash.com/photo-1464306076886-da185f6a9d05?q=80&w=1400&auto=format&fit=crop">
+
+            <img src="https://images.unsplash.com/photo-1519869325930-281384150729?q=80&w=1400&auto=format&fit=crop">
+
+            <img src="https://images.unsplash.com/photo-1511910849309-0f7ef8c1a4d5?q=80&w=1400&auto=format&fit=crop">
+
+            <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?q=80&w=1400&auto=format&fit=crop">
+
+        </div>
+
+    </section>
+
+    <!-- STATS -->
+
+    <section class="section">
+
+        <div class="stats">
+
+            <div class="stat">
+                <h3>10K+</h3>
+                <p>Clientes felices</p>
+            </div>
+
+            <div class="stat">
+                <h3>150+</h3>
+                <p>Productos</p>
+            </div>
+
+            <div class="stat">
+                <h3>24/7</h3>
+                <p>Pedidos online</p>
+            </div>
+
+            <div class="stat">
+                <h3>100%</h3>
+                <p>Calidad garantizada</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="section" id="contacto">
+
+        <div class="contact">
+
+            <div class="section-title">
+
+                <h2>
+                    Haz tu pedido
+                </h2>
+
+                <p>
+                    Completa el formulario
+                </p>
+
+            </div>
+
+            <div class="form-grid">
+
+                <input type="text" id="name" placeholder="Nombre">
+
+                <input type="email" id="email" placeholder="Correo">
+
+            </div>
+
+            <div class="form-grid">
+
+                <select id="sweet">
+                    <option>Selecciona un dulce</option>
+                    <option>Cupcakes</option>
+                    <option>Donuts</option>
+                    <option>Macarons</option>
+                </select>
+
+                <input type="date" id="date">
+
+            </div>
+
+            <textarea id="message" placeholder="Escribe tu pedido"></textarea>
+
+            <button class="btn" style="width:100%;margin-top:20px" id="sendBtn">
+                Enviar Pedido
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div class="footer-col">
+
+                <h3>Sweet Candy</h3>
+
+                <p>
+                    Dulces irresistibles para todos los momentos.
+                </p>
+
+            </div>
+
+            <div class="footer-col">
+
+                <h3>Menú</h3>
+
+                <a href="#">Inicio</a>
+                <a href="#">Dulces</a>
+                <a href="#">Galería</a>
+
+            </div>
+
+            <div class="footer-col">
+
+                <h3>Contacto</h3>
+
+                <p>📍 Bogotá, Colombia</p>
+                <p>📞 +57 300 000 0000</p>
+                <p>✉️ sweetcandy@email.com</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            © 2026 Sweet Candy - Todos los derechos reservados
+
+        </div>
+
+    </footer>
+
+    <!-- MODAL -->
+
+    <div class="modal" id="modal">
+
+        <div class="modal-content">
+
+            <h2>
+                Pedido enviado 🍭
+            </h2>
+
+            <p style="margin-top:15px;color:#7b5d69">
+                Gracias por comprar en Sweet Candy.
+            </p>
+
+            <button class="btn close" id="closeModal">
+                Cerrar
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        /* FORMULARIO */
+
+        const sendBtn = document.getElementById('sendBtn')
+        const modal = document.getElementById('modal')
+        const closeModal = document.getElementById('closeModal')
+
+        sendBtn.addEventListener('click', () => {
+
+            const fields = [
+                document.getElementById('name'),
+                document.getElementById('email'),
+                document.getElementById('sweet'),
+                document.getElementById('date'),
+                document.getElementById('message')
+            ]
+
+            let valid = true
+
+            fields.forEach(field => {
+
+                if (field.value.trim() === '') {
+
+                    valid = false
+                    field.style.border = '2px solid red'
+
+                } else {
+
+                    field.style.border = '2px solid #ff4d8d'
+
+                }
+
+            })
+
+            if (valid) {
+
+                modal.style.display = 'flex'
+
+                fields.forEach(field => {
+                    field.value = ''
+                })
+
+            } else {
+
+                alert('Completa todos los campos')
+
+            }
+
+        })
+
+        /* CERRAR MODAL */
+
+        closeModal.addEventListener('click', () => {
+
+            modal.style.display = 'none'
+
+        })
+
+        /* ANIMACIONES */
+
+        const cards = document.querySelectorAll('.card')
+
+        cards.forEach(card => {
+
+            card.addEventListener('mouseenter', () => {
+
+                card.style.transform = 'translateY(-12px) scale(1.03)'
+
+            })
+
+            card.addEventListener('mouseleave', () => {
+
+                card.style.transform = 'translateY(0px) scale(1)'
+
+            })
+
+        })
+
+        /* HEADER */
+
+        window.addEventListener('scroll', () => {
+
+            const header = document.querySelector('header')
+
+            if (window.scrollY > 50) {
+
+                header.style.background = 'rgba(255,255,255,.95)'
+
+            } else {
+
+                header.style.background = 'rgba(255,255,255,.8)'
+
+            }
+
+        })
+
+    </script>
+
+</body>
+
+</html>
