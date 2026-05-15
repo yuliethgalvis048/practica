@@ -1,12 +1,13 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/Button";
+import { images } from "@/lib/images";
 
 export function Hero() {
   return (
     <section className="relative min-h-[90vh] overflow-hidden pt-24">
       <div className="absolute inset-0 -z-10">
         <Image
-          src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?q=80&w=1400&auto=format&fit=crop"
+          src={images.heroBg}
           alt=""
           fill
           priority
@@ -43,7 +44,7 @@ export function Hero() {
         <div className="relative mx-auto aspect-square w-full max-w-md lg:max-w-lg">
           <div className="absolute -inset-4 rounded-[2rem] bg-brand-200/50 blur-2xl" aria-hidden />
           <Image
-            src="https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?q=80&w=800&auto=format&fit=crop"
+            src={images.heroSide}
             alt="Selección de gomitas y dulces coloridos"
             width={600}
             height={600}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { images } from "@/lib/images";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Button } from "@/components/ui/Button";
 
@@ -35,7 +36,7 @@ export default function NosotrosPage() {
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl">
             <Image
-              src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?q=80&w=900&auto=format&fit=crop"
+              src={images.about}
               alt="Equipo preparando dulces en la tienda"
               fill
               className="object-cover"

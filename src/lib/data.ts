@@ -1,3 +1,5 @@
+import { images } from "./images";
+
 export type Product = {
   id: string;
   name: string;
@@ -33,8 +35,7 @@ export const products: Product[] = [
     name: "Caja de Chocolates",
     description: "Selección premium de bombones artesanales con rellenos suaves.",
     price: 24.99,
-    image:
-      "https://images.unsplash.com/photo-1548907047-3d0c49c7d4e8?q=80&w=800&auto=format&fit=crop",
+    image: images.chocolates,
     category: "Chocolates",
     featured: true,
   },
@@ -43,8 +44,7 @@ export const products: Product[] = [
     name: "Gomitas Arcoíris",
     description: "Gomitas suaves con sabores frutales, ideales para compartir.",
     price: 8.5,
-    image:
-      "https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?q=80&w=800&auto=format&fit=crop",
+    image: images.gomitas,
     category: "Gomitas",
     featured: true,
   },
@@ -53,8 +53,7 @@ export const products: Product[] = [
     name: "Cupcakes Deluxe",
     description: "Cupcakes esponjosos con buttercream y toppings coloridos.",
     price: 18.0,
-    image:
-      "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?q=80&w=800&auto=format&fit=crop",
+    image: images.cupcakes,
     category: "Repostería",
     featured: true,
   },
@@ -63,8 +62,7 @@ export const products: Product[] = [
     name: "Paleta Gourmet",
     description: "Paletas artesanales con fruta natural y toques cítricos.",
     price: 4.5,
-    image:
-      "https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=800&auto=format&fit=crop",
+    image: images.paletas,
     category: "Paletas",
   },
   {
@@ -72,8 +70,7 @@ export const products: Product[] = [
     name: "Mix Dulce Fiesta",
     description: "Surtido variado para cumpleaños, baby showers y eventos.",
     price: 32.0,
-    image:
-      "https://images.unsplash.com/photo-1519864600265-abb23847ef2c?q=80&w=800&auto=format&fit=crop",
+    image: images.surtido,
     category: "Surtidos",
     featured: true,
   },
@@ -82,37 +79,18 @@ export const products: Product[] = [
     name: "Caramelos Clásicos",
     description: "Receta tradicional con sabores vainilla, miel y canela.",
     price: 6.75,
-    image:
-      "https://images.unsplash.com/photo-1581798459219-318e76acfc83?q=80&w=800&auto=format&fit=crop",
+    image: images.caramelos,
     category: "Caramelos",
   },
 ];
 
 export const galleryImages = [
-  {
-    src: "https://images.unsplash.com/photo-1519864600265-abb23847ef2c?q=80&w=600&auto=format&fit=crop",
-    alt: "Variedad de dulces coloridos",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?q=80&w=600&auto=format&fit=crop",
-    alt: "Gomitas en exhibición",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?q=80&w=600&auto=format&fit=crop",
-    alt: "Cupcakes decorados",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1548907047-3d0c49c7d4e8?q=80&w=600&auto=format&fit=crop",
-    alt: "Chocolates artesanales",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=600&auto=format&fit=crop",
-    alt: "Helados y paletas",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1581798459219-318e76acfc83?q=80&w=600&auto=format&fit=crop",
-    alt: "Caramelos clásicos",
-  },
+  { src: images.surtido, alt: "Variedad de dulces coloridos" },
+  { src: images.gomitas, alt: "Gomitas en exhibición" },
+  { src: images.cupcakes, alt: "Cupcakes decorados" },
+  { src: images.chocolates, alt: "Chocolates artesanales" },
+  { src: images.paletas, alt: "Helados y paletas" },
+  { src: images.caramelos, alt: "Caramelos clásicos" },
 ];
 
 export const stats = [
